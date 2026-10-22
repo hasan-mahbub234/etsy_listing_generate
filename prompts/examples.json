@@ -1,0 +1,289 @@
+[
+  {
+    "name": "Personalized jewelry (course worked example)",
+    "enabled": true,
+    "input": {
+      "keywords": [
+        {
+          "keyword": "baguette birthstone necklace",
+          "volume": 516
+        },
+        {
+          "keyword": "family birthstone necklace",
+          "volume": 2245
+        },
+        {
+          "keyword": "dainty initial birthstone necklace",
+          "volume": 266
+        },
+        {
+          "keyword": "personalized birthstone jewelry",
+          "volume": 4633
+        },
+        {
+          "keyword": "birthday gift",
+          "volume": 18160
+        },
+        {
+          "keyword": "personalized gemstone jewelry",
+          "volume": 1320
+        },
+        {
+          "keyword": "custom family jewelry",
+          "volume": 980
+        },
+        {
+          "keyword": "mother's birthstone jewelry",
+          "volume": 1510
+        },
+        {
+          "keyword": "birthstone gifts for women",
+          "volume": 740
+        },
+        {
+          "keyword": "personalized gifts",
+          "volume": 42000
+        },
+        {
+          "keyword": "gift for mom",
+          "volume": 27500
+        },
+        {
+          "keyword": "christmas gifts",
+          "volume": 61000
+        },
+        {
+          "keyword": "bridesmaid gifts",
+          "volume": 22800
+        }
+      ],
+      "extra_information": "Material: 18K gold plated stainless steel. Finish: gold or silver. Chain: adjustable 16 to 20 inches. Up to 6 baguette stones, one birth month per stone, plus one initial charm A to Z. Made to order, processing 2 to 4 business days. Ships in a gift box. Care: remove before swimming or showering. Personalized items cannot be returned unless they arrive damaged.",
+      "ai_disclosure": false,
+      "photo_note": "(example) a thin gold chain with three slim rectangular colored stones hanging side by side and a small round initial disc"
+    },
+    "output": {
+      "title_keywords": [
+        {
+          "role": "main",
+          "keyword": "baguette birthstone necklace"
+        },
+        {
+          "role": "secondary",
+          "keyword": "family birthstone necklace"
+        },
+        {
+          "role": "long_tail",
+          "keyword": "dainty initial birthstone necklace"
+        },
+        {
+          "role": "relevant",
+          "keyword": "personalized birthstone jewelry"
+        },
+        {
+          "role": "broad",
+          "keyword": "birthday gift"
+        }
+      ],
+      "title": "Baguette Birthstone Necklace, Family Birthstone Necklace, Dainty Initial Birthstone Necklace, Personalized Birthstone Jewelry, Birthday Gift",
+      "tag_keyword_priority": [
+        "gift for mom",
+        "personalized gifts",
+        "personalized gemstone jewelry",
+        "custom family jewelry",
+        "mother's birthstone jewelry",
+        "birthstone gifts for women",
+        "bridesmaid gifts",
+        "christmas gifts"
+      ],
+      "description": "Baguette Birthstone Necklace, Family Birthstone Necklace, Dainty Initial Birthstone Necklace, Personalized Birthstone Jewelry, Birthday Gift\n\nKeep the people you love close with this baguette birthstone necklace, made for anyone who wants a meaningful piece to wear every day. Each slim stone stands for one person in your life.\n\nChoose up to 6 baguette stones, one for each birth month, and add an initial charm to turn it into a dainty initial birthstone necklace. As a family birthstone necklace it can tell your whole story in one simple line, and as personalized birthstone jewelry it stays light and easy to layer. If you have been searching for personalized gemstone jewelry or custom family jewelry with a clean, minimal look, this design keeps every detail delicate.\n\nDETAILS\nMaterial: 18K gold plated stainless steel\nFinish: Gold or Silver\nChain: adjustable, 16 to 20 inches\nStones: up to 6 baguette birthstones\nCharm: one initial, A to Z\n\nHOW TO ORDER\n1. Choose your finish and the number of stones.\n2. In the personalization box, write the birth month for each stone in the order you want them, then your initial.\n3. Add to cart and complete checkout.\nExample: March, July, December, initial L\n\nWHY YOU WILL LOVE IT\nEvery stone matches a real birth month, so the piece is truly yours.\nThe adjustable chain works on its own or layered with other necklaces.\nThe slim baguette shape keeps the necklace light for daily wear.\nThe initial charm adds one more personal detail.\n\nPERFECT FOR\nThis necklace makes a heartfelt birthday gift and a thoughtful gift for mom. It is a lovely choice among your Christmas gifts and a sweet idea for bridesmaid gifts. Shoppers looking for birthstone gifts for women love that every stone can be chosen. New mothers and grandmothers enjoy it as mother's birthstone jewelry, and it is one of those personalized gifts people keep for years.\n\nPRODUCTION AND SHIPPING\nEach necklace is made to order in 2 to 4 business days.\nShipping time: [ADD SHIPPING TIME]\nIt arrives in a gift box, ready to give.\n\nCARE\nRemove the necklace before swimming or showering.\n\nPOLICY\nPersonalized items cannot be returned unless they arrive damaged.\n\nThank you for visiting. If you have any questions, send a message and we will be happy to help."
+    }
+  },
+  {
+    "name": "Digital download",
+    "enabled": true,
+    "input": {
+      "keywords": [
+        {
+          "keyword": "weekly meal planner",
+          "volume": 3400
+        },
+        {
+          "keyword": "meal planner printable",
+          "volume": 1900
+        },
+        {
+          "keyword": "grocery list template",
+          "volume": 880
+        },
+        {
+          "keyword": "meal prep planner",
+          "volume": 2100
+        },
+        {
+          "keyword": "instant download",
+          "volume": 22000
+        },
+        {
+          "keyword": "printable planner pages",
+          "volume": 1250
+        },
+        {
+          "keyword": "family meal planner",
+          "volume": 1100
+        },
+        {
+          "keyword": "kitchen printable",
+          "volume": 720
+        },
+        {
+          "keyword": "food planner",
+          "volume": 1500
+        },
+        {
+          "keyword": "menu planner",
+          "volume": 1300
+        },
+        {
+          "keyword": "shopping list printable",
+          "volume": 960
+        }
+      ],
+      "extra_information": "Digital download, PDF. Sizes: A4 and US Letter. 2 pages: weekly meal plan (Monday to Sunday, breakfast, lunch, dinner, snacks) and a grocery list sorted by category. Personal use only. No physical item is shipped.",
+      "ai_disclosure": true,
+      "photo_note": "(example) two printed pages on a desk, a weekly grid with day columns and a checklist page, sage green and white"
+    },
+    "output": {
+      "title_keywords": [
+        {
+          "role": "main",
+          "keyword": "weekly meal planner"
+        },
+        {
+          "role": "secondary",
+          "keyword": "meal planner printable"
+        },
+        {
+          "role": "long_tail",
+          "keyword": "grocery list template"
+        },
+        {
+          "role": "relevant",
+          "keyword": "meal prep planner"
+        },
+        {
+          "role": "broad",
+          "keyword": "instant download"
+        }
+      ],
+      "title": "Weekly Meal Planner, Meal Planner Printable, Grocery List Template, Meal Prep Planner, Instant Download",
+      "tag_keyword_priority": [
+        "printable planner pages",
+        "family meal planner",
+        "kitchen printable",
+        "food planner",
+        "menu planner",
+        "shopping list printable"
+      ],
+      "description": "Weekly Meal Planner, Meal Planner Printable, Grocery List Template, Meal Prep Planner, Instant Download\n\nPlan the whole week in one place with this weekly meal planner, made for busy households that want less stress at dinner time. This listing description was written with the help of AI tools.\n\nThis meal planner printable gives you a clear page for every meal from Monday to Sunday, plus a matching grocery list template sorted by category. Use it as a meal prep planner on Sunday, then take the list with you to the store.\n\nWHAT YOU RECEIVE\n2 printable planner pages in one PDF:\nPage 1: weekly meal plan with breakfast, lunch, dinner and snacks\nPage 2: grocery list sorted by category\nSizes: A4 and US Letter\n\nHOW IT WORKS\n1. Purchase the listing.\n2. Download the PDF from your Etsy account. This is an instant download, so the file is ready right away.\n3. Print at home or at a local print shop, as many times as you need for personal use.\n\nWHY YOU WILL LOVE IT\nOne page covers every meal of the week, so nothing is forgotten.\nThe shopping list printable is sorted by category for faster trips to the store.\nA clean layout that works as a family meal planner on the fridge.\n\nPERFECT FOR\nIt is a simple kitchen printable for anyone who wants an organized food planner. Families use it as a menu planner for the week ahead.\n\nIMPORTANT\nThis is a digital product. No physical item is shipped.\nPersonal use only.\nColors may look slightly different depending on your printer.\n\nPOLICY\n[ADD RETURN POLICY]\n\nThank you for stopping by. If you have any questions, send a message and we will be glad to help."
+    }
+  },
+  {
+    "name": "Home decor with no extra information",
+    "enabled": true,
+    "input": {
+      "keywords": [
+        {
+          "keyword": "mushroom planter",
+          "volume": 1600
+        },
+        {
+          "keyword": "ceramic plant pot",
+          "volume": 5200
+        },
+        {
+          "keyword": "small succulent pot",
+          "volume": 940
+        },
+        {
+          "keyword": "cottagecore decor",
+          "volume": 8700
+        },
+        {
+          "keyword": "housewarming gift",
+          "volume": 30000
+        },
+        {
+          "keyword": "plant lover gift",
+          "volume": 6100
+        },
+        {
+          "keyword": "mushroom decor",
+          "volume": 2300
+        },
+        {
+          "keyword": "indoor planter",
+          "volume": 4000
+        },
+        {
+          "keyword": "cute plant pot",
+          "volume": 1200
+        },
+        {
+          "keyword": "fairy garden decor",
+          "volume": 3100
+        },
+        {
+          "keyword": "whimsical home decor",
+          "volume": 1700
+        },
+        {
+          "keyword": "gift for gardener",
+          "volume": 2800
+        },
+        {
+          "keyword": "mushroom gifts",
+          "volume": 1900
+        }
+      ],
+      "extra_information": "",
+      "ai_disclosure": false,
+      "photo_note": "(example) a small pot shaped like a red mushroom cap with white spots on a cream stem, holding a green succulent"
+    },
+    "output": {
+      "title_keywords": [
+        {
+          "role": "main",
+          "keyword": "mushroom planter"
+        },
+        {
+          "role": "secondary",
+          "keyword": "ceramic plant pot"
+        },
+        {
+          "role": "long_tail",
+          "keyword": "small succulent pot"
+        },
+        {
+          "role": "relevant",
+          "keyword": "cottagecore decor"
+        },
+        {
+          "role": "broad",
+          "keyword": "housewarming gift"
+        }
+      ],
+      "title": "Mushroom Planter, Ceramic Plant Pot, Small Succulent Pot, Cottagecore Decor, Housewarming Gift",
+      "tag_keyword_priority": [
+        "plant lover gift",
+        "mushroom decor",
+        "indoor planter",
+        "cute plant pot",
+        "fairy garden decor",
+        "whimsical home decor",
+        "gift for gardener",
+        "mushroom gifts"
+      ],
+      "description": "Mushroom Planter, Ceramic Plant Pot, Small Succulent Pot, Cottagecore Decor, Housewarming Gift\n\nBring a little woodland charm to your shelf with this mushroom planter, made for plant lovers who enjoy playful, nature-inspired spaces.\n\nThis ceramic plant pot is shaped like a red mushroom cap with white spots on a cream stem. Its size makes it a small succulent pot for desks, windowsills and bookshelves, and the storybook look fits right in with cottagecore decor.\n\nDETAILS\nMaterial: ceramic\nColors: red cap with white spots, cream stem\nSize: [ADD SIZES]\nDrainage: [ADD DRAINAGE DETAILS]\nPlant: [ADD WHETHER A PLANT IS INCLUDED]\n\nWHY YOU WILL LOVE IT\nThe mushroom shape turns any small plant into a cheerful display.\nIt works as an indoor planter on a desk, shelf or windowsill.\nThe bright red and white colors add whimsical home decor style to any room.\nA cute plant pot that also suits a fairy garden decor theme.\n\nPERFECT FOR\nIt makes a charming housewarming gift and a sweet plant lover gift. It is also a thoughtful gift for gardener friends, and fans of mushroom decor will enjoy adding it to their collection. Looking for mushroom gifts? This one brings a smile every time someone waters it.\n\nPRODUCTION AND SHIPPING\nProcessing time: [ADD PROCESSING TIME]\nShipping time: [ADD SHIPPING TIME]\n\nCARE\n[ADD CARE INSTRUCTIONS]\n\nPOLICY\n[ADD RETURN POLICY]\n\nThank you for visiting. If you have any questions, send a message and we will be happy to help."
+    }
+  }
+]

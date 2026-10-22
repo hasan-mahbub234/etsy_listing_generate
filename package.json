@@ -1,0 +1,31 @@
+{
+  "name": "listmagic-ai-listing-optimizer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check:examples": "node scripts/check-examples.mjs",
+    "systeme:courses": "node scripts/systeme-courses.mjs",
+    "students:sync": "node --conditions=react-server scripts/students.mjs sync",
+    "students:list": "node --conditions=react-server scripts/students.mjs list"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "mongodb": "^7.7.0",
+    "next": "^16.4.2",
+    "openai": "^7.40.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "postcss": "^8.5.31",
+    "tailwindcss": "^4.3.3"
+  }
+}

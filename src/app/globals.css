@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+/* ============================================================
+   BRAND COLORS — taken from the ListMagic logo.
+   Change these to restyle the whole tool.
+   ============================================================ */
+:root {
+  /* Logo colors */
+  --lm-indigo: #2f4bb0; /* "LISTMAGIC" start (blue-indigo) */
+  --lm-violet: #9a5fe0; /* "LISTMAGIC" end (violet) */
+  --lm-orange: #f05a00; /* "Etsy Ranker." */
+  --lm-orange-2: #ff8a1f; /* lighter orange for gradients */
+
+  /* Hero band (deep indigo -> violet) */
+  --lm-hero-1: #141846;
+  --lm-hero-2: #2a2a86;
+  --lm-hero-3: #5b36b8;
+
+  /* Workspace */
+  --lm-bg: #f5f3fc; /* page background (soft lavender white) */
+  --lm-surface: #ffffff; /* cards */
+  --lm-soft: #f8f7fe; /* inputs, inner boxes */
+  --lm-tint: #efeafd; /* light violet highlight */
+  --lm-border: #e5e0f3;
+  --lm-border-strong: #d3cbec;
+
+  /* Text */
+  --lm-ink: #161339; /* headings and main text */
+  --lm-muted: #55527a; /* body text */
+  --lm-faint: #8c88a9; /* hints, counters */
+
+  /* Status */
+  --lm-success: #12a06a;
+  --lm-danger: #e0454b;
+  --lm-warn: #b45309;
+}
+
+@theme inline {
+  --color-lm-indigo: var(--lm-indigo);
+  --color-lm-violet: var(--lm-violet);
+  --color-lm-orange: var(--lm-orange);
+  --color-lm-orange-2: var(--lm-orange-2);
+  --color-lm-bg: var(--lm-bg);
+  --color-lm-surface: var(--lm-surface);
+  --color-lm-soft: var(--lm-soft);
+  --color-lm-tint: var(--lm-tint);
+  --color-lm-border: var(--lm-border);
+  --color-lm-border-strong: var(--lm-border-strong);
+  --color-lm-ink: var(--lm-ink);
+  --color-lm-muted: var(--lm-muted);
+  --color-lm-faint: var(--lm-faint);
+  --color-lm-success: var(--lm-success);
+  --color-lm-danger: var(--lm-danger);
+  --color-lm-warn: var(--lm-warn);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-display-face), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+
+body {
+  background: var(--lm-bg);
+  color: var(--lm-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- Brand gradients ---------- */
+.lm-brand-gradient {
+  background-image: linear-gradient(100deg, var(--lm-indigo) 0%, var(--lm-violet) 100%);
+}
+.lm-brand-text {
+  background-image: linear-gradient(100deg, var(--lm-indigo) 0%, var(--lm-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lm-orange-gradient {
+  background-image: linear-gradient(135deg, var(--lm-orange-2) 0%, var(--lm-orange) 55%, #dc4a00 100%);
+}
+.lm-orange-text {
+  background-image: linear-gradient(90deg, #ffb057 0%, var(--lm-orange-2) 45%, #ff6a1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Hero band ---------- */
+.lm-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgba(255, 122, 26, 0.35) 0%, transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, rgba(154, 95, 224, 0.45) 0%, transparent 65%),
+    linear-gradient(135deg, var(--lm-hero-1) 0%, var(--lm-hero-2) 55%, var(--lm-hero-3) 100%);
+}
+/* faint grid texture */
+.lm-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+}
+
+/* ---------- Cards and fields ---------- */
+.lm-card {
+  background: var(--lm-surface);
+  border: 1px solid var(--lm-border);
+  box-shadow:
+    0 1px 2px rgba(22, 19, 57, 0.04),
+    0 18px 50px -20px rgba(59, 42, 140, 0.28);
+}
+
+.lm-field {
+  background: var(--lm-soft);
+  border: 1.5px solid var(--lm-border);
+  color: var(--lm-ink);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.lm-field::placeholder {
+  color: #a7a3c0;
+}
+.lm-field:hover:not(:disabled) {
+  border-color: var(--lm-border-strong);
+}
+.lm-field:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--lm-violet);
+  box-shadow: 0 0 0 4px rgba(154, 95, 224, 0.16);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lm-violet);
+  outline-offset: 2px;
+}
+
+/* ---------- Primary call-to-action (logo orange) ---------- */
+.lm-cta {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background-image: linear-gradient(135deg, var(--lm-orange-2) 0%, var(--lm-orange) 55%, #dc4a00 100%);
+  box-shadow:
+    0 14px 30px -12px rgba(240, 90, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    filter 0.2s;
+}
+.lm-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+}
+.lm-cta:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 20px 40px -14px rgba(240, 90, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.lm-cta:hover:not(:disabled)::after {
+  left: 130%;
+}
+.lm-cta:active:not(:disabled) {
+  transform: translateY(0);
+}
+.lm-cta:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+/* ---------- Motion ---------- */
+@keyframes lm-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.lm-reveal {
+  animation: lm-reveal 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes lm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lm-spin {
+  animation: lm-spin 0.8s linear infinite;
+}
+
+@keyframes lm-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+.lm-progress-bar {
+  animation: lm-progress 1.4s ease-in-out infinite;
+}
+
+@keyframes lm-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.lm-float {
+  animation: lm-float 5s ease-in-out infinite;
+}
+
+/* Thin scrollbar inside the description box */
+.lm-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--lm-border-strong) transparent;
+}
+.lm-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.lm-scroll::-webkit-scrollbar-thumb {
+  background: var(--lm-border-strong);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-reveal,
+  .lm-spin,
+  .lm-progress-bar,
+  .lm-float {
+    animation: none;
+  }
+  .lm-cta::after {
+    display: none;
+  }
+}
