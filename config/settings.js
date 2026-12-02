@@ -11,18 +11,26 @@
 const settings = {
   // ---------- AI model ----------
   ai: {
-    model: "gpt-4o-mini", // OpenAI model used to write the listing
-    temperature: 0.3, // low = follows the method closely, high = more creative
-    maxTokens: 2500, // maximum length of the AI answer
-    imageDetail: "low", // "low" (cheaper, enough to see the product) or "high"
-    maxRetries: 2, // extra attempts when the automatic checks fail
-    timeoutMs: 60000, // give up on one OpenAI call after 60 seconds
-    // OpenAI prices in US$ per 1 million tokens (gpt-4o-mini), only used for the cost log.
-    pricePerMillion: { input: 0.15, cachedInput: 0.075, output: 0.6 },
+    model: "claude-haiku-5-5", // Claude model used to write the listing
+    // How hard the model thinks before answering: "low" | "medium" | "high".
+    // Higher = follows the rules more carefully, but slower and a little more expensive.
+    // (Claude Haiku 5.5 does not accept a "temperature" setting; this replaces it.)
+    effort: "low",
+    // false = no hidden "thinking" before the answer: about 2x faster and cheaper.
+    // The title and tags are built by code anyway, so the AI only writes the description.
+    // Set to true if descriptions ever get worse (slower, more expensive).
+    thinking: false,
+    maxTokens: 16000, // maximum length of the AI answer (includes its thinking, so keep it generous)
+    maxRetries: 2, // extra attempts when the automatic checks fail (rarely needed)
+    keywordFixPasses: 1, // small extra calls that add keywords missing from the description
+    timeoutMs: 90000, // give up on one Claude call after 90 seconds
+    // Claude Haiku 5.5 prices in US$ per 1 million tokens, only used for the cost log.
+    pricePerMillion: { input: 0.1, cacheRead: 0.01, cacheWrite: 0.125, output: 0.5 },
   },
 
   // ---------- Etsy limits (do not change unless Etsy changes them) ----------
   etsy: {
+    titleMinChars: 134, // titles shorter than this are rebuilt (addendum 3.2 / 3.5)
     titleMaxChars: 140,
     tagCount: 13,
     tagMaxChars: 20,
@@ -31,6 +39,7 @@ const settings = {
   // ---------- Input limits ----------
   inputs: {
     keywordsMaxChars: 3000, // keywords box character limit
+    minKeywords: 1, // the Generate button stays locked until this many keywords are entered (1 = no minimum)
     maxKeywords: 40, // maximum number of keyword lines accepted
     extraInfoMaxChars: 1500, // Extra Information box character limit (Section 5.1)
     photoRequired: false, // true = students must upload a photo before generating
@@ -75,6 +84,16 @@ const settings = {
     toolName: "ListMagic Ai Listing Optimizer",
     tagline: "Etsy optimized listing to rank on page 1",
     footer: "Powered by ListMagic",
+  },
+
+  // ---------- Training banner (the card under the tool) ----------
+  training: {
+    enabled: true, // false = hide the card
+    image: "/training-banner.jpg", // replace public/training-banner.jpg to change the picture
+    // Text of the card. Words inside [brackets] are shown in purple.
+    text: "ListMagic Ranking System. Rank on page 1 in [7 days] organically. [Guaranteed!]",
+    buttonText: "Watch Training",
+    buttonLink: "https://www.listmagic.store/training",
   },
 };
 

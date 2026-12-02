@@ -101,14 +101,37 @@ export function parseKeywords(raw) {
       continue;
     }
 
-    // No numbers: allow several keywords on one line separated by commas.
-    if (!/\d/.test(text) && text.includes(",")) {
-      text.split(",").forEach((k) => add(k, null));
+    // Several keywords on one line separated by commas ("mixer grinder, 650W blender, juicer").
+    // A comma between digits ("2,245") is a thousands separator, not a split.
+    if (text.includes(",")) {
+      text.split(/,(?!\d{3}(?:\D|$))/).forEach((k) => add(k, null));
       continue;
     }
     add(text, null);
   }
   return result;
+}
+
+const SENTENCE_START = /^(the|this|these|it|its|it's|and|or|but|with|which|that|there|is|are|was)\b/i;
+
+/**
+ * Keywords that look like a sentence or a product description instead of a researched
+ * search phrase (for example "The photo shows an electric kettle with a ..."). These are
+ * blocked, because every keyword is used word for word in the title and tags.
+ */
+export function findSentenceLike(list) {
+  return list
+    .map((k) => k.keyword)
+    .filter((kw) => {
+      const text = kw.trim();
+      const n = words(text).length;
+      return (
+        n > 8 ||
+        /[.!?]["')]?$/.test(text) ||
+        (n >= 3 && SENTENCE_START.test(text)) ||
+        (n >= 4 && /^an?\s/i.test(text))
+      );
+    });
 }
 
 /** True if `phrase` appears in `text` as whole words (case-insensitive, no plural tricks). */

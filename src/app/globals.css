@@ -8,6 +8,7 @@
   /* Logo colors */
   --lm-indigo: #2f4bb0; /* "LISTMAGIC" start (blue-indigo) */
   --lm-violet: #9a5fe0; /* "LISTMAGIC" end (violet) */
+  --lm-violet-strong: #7c3aed; /* purple words + button hover in the training card */
   --lm-orange: #f05a00; /* "Etsy Ranker." */
   --lm-orange-2: #ff8a1f; /* lighter orange for gradients */
 
@@ -38,6 +39,7 @@
 @theme inline {
   --color-lm-indigo: var(--lm-indigo);
   --color-lm-violet: var(--lm-violet);
+  --color-lm-violet-strong: var(--lm-violet-strong);
   --color-lm-orange: var(--lm-orange);
   --color-lm-orange-2: var(--lm-orange-2);
   --color-lm-bg: var(--lm-bg);

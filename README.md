@@ -12,7 +12,8 @@ Everything (the page and the server code) lives in this one Next.js project, so 
 |---|---|
 | Writing rules (title, tags, description) | `prompts/system_prompt.txt` |
 | Example listings the AI learns from | `prompts/examples.json` |
-| Model, temperature, max tokens, retries, limits, rate limit, photo required | `config/settings.js` |
+| Model, effort, max tokens, retries, limits, rate limit, photo required | `config/settings.js` |
+| "Watch Training" card (picture, text, button link) | `config/settings.js` > `training` (picture: `public/training-banner.jpg`) |
 | Brand colors | the top of `src/app/globals.css` (`--lm-...` variables) |
 | Logo | replace `public/logo.svg` (or add `public/logo.png` and set `brand.logoPath` in `config/settings.js`) |
 | Error messages shown to students | `src/server/messages.js` |
@@ -21,7 +22,7 @@ Other folders, for reference:
 
 - `src/app/` the page and the API endpoint (`src/app/api/generate/route.js`)
 - `src/components/` the visual parts of the page
-- `src/server/` server-only code: OpenAI call, automatic checks, tag repair, rate limit, MongoDB
+- `src/server/` server-only code: Claude call, automatic checks, tag repair, rate limit, MongoDB
 - `src/lib/` small helpers shared by page and server
 
 After editing `prompts/examples.json`, run `npm run check:examples`. It confirms each example still passes the same checks the tool uses (title length, exact keywords, 13 valid tags, every keyword in the description).
@@ -56,8 +57,9 @@ To change the logo, replace `public/logo.png` (a wide PNG with a transparent bac
 
 1. Install Node.js 20.9 or newer from nodejs.org.
 2. Open a terminal in this folder and run `npm install`.
-3. Your `.env` file is already in place. The tool reads `OPEN_AI_API_KEY` and `MONGODB` from it (see `.env.example` for all options).
-4. Run `npm run dev` and open http://localhost:3000
+3. Your `.env` file is already in place. The tool reads `CLAUDE_AI_API_KEY` and `MONGODB` from it (see `.env.example` for all options).
+4. Optional: `npm run test:generate` makes one real listing in the terminal to confirm your Claude key works (costs less than one cent).
+5. Run `npm run dev` and open http://localhost:3000
 
 ---
 
@@ -66,7 +68,7 @@ To change the logo, replace `public/logo.png` (a wide PNG with a transparent bac
 1. Create a free account at https://github.com and upload this folder as a new **private** repository. The `.env` file is excluded on purpose, so your keys are never uploaded.
 2. Create a free account at https://vercel.com and choose **Add New > Project**, then pick your repository.
 3. Before clicking Deploy, open **Environment Variables** and add:
-   - `OPEN_AI_API_KEY` = your OpenAI key (required)
+   - `CLAUDE_AI_API_KEY` = your Claude API key (required). Create it at https://platform.claude.com > API keys.
    - `MONGODB` = your MongoDB connection string (recommended, used for the rate limit)
    - `EMBED_ALLOWED_DOMAINS` = optional, see step 5 below
 4. Click **Deploy**. After about a minute you get an address such as `https://listmagic-tool.vercel.app`. Open it to test.
@@ -115,7 +117,7 @@ If your Systeme.io plan only allows a plain iframe (no script), the tool still w
 
 ---
 
-## 5. Protect your OpenAI budget (important)
+## 5. Protect your Claude budget (important)
 
 There are no logins or per-student limits, so anyone who learns the tool's address could use it. These protections are built in:
 
@@ -125,15 +127,16 @@ There are no logins or per-student limits, so anyone who learns the tool's addre
 4. **Light origin check:** the API only answers requests sent from the tool's own page. A determined person can fake this, so it is a light barrier, not real security.
 5. **Unlisted address:** the page tells search engines not to index it. Only share it on the lecture page.
 
-**Your main safety net is an OpenAI spending limit. Set it up now:**
+**Your main safety net is a Claude spending limit. Set it up now:**
 
-1. Go to https://platform.openai.com and log in.
-2. Click the gear icon (Settings) > **Limits** (under Organization).
-3. Under **Budget**, set a monthly budget, for example $20. Requests stop when it is reached.
-4. Set an **email notification threshold**, for example $10, so you get a warning first.
-5. Optional: under **Projects**, create a project just for this tool and make the API key there, so its spending is tracked separately.
+1. Go to https://platform.claude.com and log in.
+2. Open **Settings > Limits**. Set a monthly **spend limit**, for example $20. Requests stop when it is reached.
+3. On the same page (or under **Billing**), add an **email alert** at a lower amount, for example $10, so you get a warning first.
+4. Optional: create a separate **Workspace** just for this tool and make the API key inside it, so its spending is tracked and limited separately.
 
-For a sense of cost: one listing uses roughly 10,000 to 35,000 tokens with gpt-4o-mini (the higher end when retries are needed), which is around $0.002 to $0.008.
+(Menu names in the Claude Console change from time to time; look for "Limits" and "Spend".)
+
+For a sense of cost: one listing with claude-haiku-5-5 at `effort: "low"` takes about 8 to 15 seconds and costs around $0.001 to $0.004. Raising `effort` to `"medium"` makes the AI think longer: roughly 3 to 5 times the cost and time. The rules and examples are cached between students, which makes repeat requests cheaper.
 
 **If misuse ever appears:** the simplest next step that needs no per-student setup is a single shared password that every student types once. You change it whenever it leaks. Ask your developer (or Claude) to add a `TOOL_PASSWORD` check to `src/app/api/generate/route.js`.
 
@@ -173,11 +176,11 @@ Note: anyone who knows a real student's email could log in as them. A passwordle
 ## 6. How a listing is made and checked
 
 1. The page parses the keywords. It accepts formats like `keyword - 516`, `keyword, 2,245`, `keyword (266 searches)`, tab-separated spreadsheet copies, or several keywords per line separated by commas.
-2. The server sends the rules, the example listings, the keywords, the extra information (marked as data, never instructions) and the photo to `gpt-4o-mini`. The AI chooses the 5 title keywords and their roles, ranks the other keywords by relevance for the tags, and writes the description.
+2. The server sends the rules, the example listings, the keywords, the extra information (marked as data, never instructions) and the photo to Claude (`claude-haiku-5-5`). The AI chooses the title keywords and their roles, marks which keywords are broad, ranks the other keywords by relevance for the tags, and writes the description.
 3. Automatic checks. Serious problems (a title keyword that isn't exactly one of the student's keywords, a missing or very short description, most keywords missing) are sent back to the AI for a rewrite, up to 2 times (`ai.maxRetries`).
 4. If a few keywords are still missing from the description, one small fast call writes a natural sentence for each, and they are added before the PERFECT FOR block. This avoids slow full rewrites.
 5. The server finishes the listing with code, so these rules are always met:
-   - **Title:** the student's exact keywords, joined with commas, in Title Case. If it goes over 140 characters, whole keywords are removed from the end (the broad one first), never cut.
+   - **Title:** the student's exact keywords, joined with commas, in Title Case, **134 to 140 characters** (140 preferred, then 138, 136, 134) with **at least one broad keyword** whenever the student gave one. If the AI's choice is too short, too long or has no broad keyword, the server tries every combination of whole keywords (the AI's picks plus the most relevant other keywords) and keeps the best. Keywords are never cut or changed. If the student's keywords simply cannot reach 134 characters, the title is shown with a clear "TITLE NOT COMPLETE" warning asking for more keywords, instead of padding it with filler.
    - **Tags:** your breaking strategy. Title keywords first, then the AI's relevance order. A keyword of 20 characters or fewer stays one whole tag. Longer keywords are split in word order, re-using shared tails ("Family Birthstone Necklace" only adds "Family" when "Birthstone Necklace" exists). Exactly 13 tags, no duplicates, no invented words. With your course example this gives exactly the course's tags.
    - **Description:** the first line is set to the exact title, markdown symbols are removed, and the AI-disclosure sentence is added or removed to match the toggle.
 6. The student sees warnings for any `[PLACEHOLDER]` to fill in, any keyword still missing, or fewer than 13 tags when their keywords cannot make 13 without inventing new ones.
@@ -188,5 +191,6 @@ The server log shows each step, for example `[generate] adding 3 missing keyword
 - **Exact title wording is set by the server.** The AI picks which keywords go in which role. The server writes them exactly as the student typed them, so a keyword can never be changed.
 - **Title Case** keeps small words (for, and, with, of...) lowercase unless they come first, e.g. `Family Name Necklace for Mom`. Curly apostrophes are turned into straight ones (`Mother's`) so Etsy accepts them.
 - **Fewer than 13 tags** only happens when the student gives too few keywords. Inventing tags would break your rule, so the tool asks for more keywords instead.
+- **Sentences in the keywords box** (for example a pasted product description) are blocked with a clear message, because every keyword is used word for word in the title and tags.
 - **Example listings** in `prompts/examples.json` were written from scratch for this tool, so the AI does not copy other sellers' text. The jewelry example uses your course's worked example. Examples cannot include a real photo, so each one has a short text note describing it.
 - The design preview step from Section 2.9 was combined with the full build, because you asked for the complete project in one go. Change any colors in `globals.css`.

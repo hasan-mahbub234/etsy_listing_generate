@@ -1,5 +1,5 @@
 /**
- * Builds the messages sent to OpenAI from the editable files in /prompts:
+ * Builds the request sent to Claude from the editable files in /prompts:
  *   prompts/system_prompt.txt  -> the rules (edit freely, plain text)
  *   prompts/examples.json      -> example listings shown to the AI (add/remove freely)
  * Files are re-read at most once per minute, so edits apply after a redeploy
@@ -54,11 +54,14 @@ export function buildRequestText({ keywords, extraInfo, aiDisclosure, disclosure
   ].join("\n");
 }
 
-/** Full message list: system rules, example pairs, then the student's request. */
+/**
+ * Returns { system, messages } for Claude: the rules as the system prompt,
+ * the example listings as user/assistant pairs, then the student's request (+ photo).
+ */
 export async function buildMessages({ keywords, extraInfo, aiDisclosure, imageDataUrl, settings }) {
   const { system, examples } = await loadPromptFiles();
   const disclosureText = settings.description.aiDisclosureText;
-  const messages = [{ role: "system", content: system }];
+  const messages = [];
 
   for (const ex of examples) {
     messages.push({
@@ -82,14 +85,22 @@ export async function buildMessages({ keywords, extraInfo, aiDisclosure, imageDa
     aiDisclosure,
     disclosureText,
     photoNote: imageDataUrl
-      ? "attached below. Use only what is clearly visible (product type, shape, color, style, visible design elements)."
+      ? "attached. Use only what is clearly visible (product type, shape, color, style, visible design elements)."
       : "not provided. Do not describe visual details that are not in the keywords or extra information.",
   });
 
-  const content = [{ type: "text", text }];
+  const content = [];
   if (imageDataUrl) {
-    content.push({ type: "image_url", image_url: { url: imageDataUrl, detail: settings.ai.imageDetail } });
+    // "data:image/png;base64,AAAA" -> media type + raw base64
+    const [, mediaType, data] = imageDataUrl.match(/^data:(image\/[a-z]+);base64,(.+)$/) || [];
+    if (data) {
+      content.push({
+        type: "image",
+        source: { type: "base64", media_type: mediaType === "image/jpg" ? "image/jpeg" : mediaType, data },
+      });
+    }
   }
+  content.push({ type: "text", text });
   messages.push({ role: "user", content });
-  return messages;
+  return { system, messages };
 }

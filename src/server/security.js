@@ -4,7 +4,7 @@
  * browser always sends the tool's own origin. Requests from other websites,
  * or simple scripts that send no Origin header, are refused.
  * HONEST NOTE: a determined person can fake this header. The real safety net is
- * the OpenAI spending limit, plus the rate limit.
+ * the Claude spending limit, plus the rate limit.
  */
 import "server-only";
 import { env } from "./env.js";

@@ -13,7 +13,7 @@ const pick = (...names) => {
 };
 
 export const env = {
-  openaiKey: () => pick("OPEN_AI_API_KEY", "OPENAI_API_KEY"),
+  claudeKey: () => pick("CLAUDE_AI_API_KEY", "ANTHROPIC_API_KEY", "CLAUDE_API_KEY"),
   mongoUri: () => pick("MONGODB", "MONGODB_URI", "MONGO_URL"),
   systemeKey: () => pick("SYSTEM_IO_API_KEY", "SYSTEME_IO_API_KEY", "SYSTEME_API_KEY"),
   courseIds: () =>

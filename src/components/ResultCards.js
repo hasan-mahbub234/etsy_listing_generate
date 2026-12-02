@@ -4,7 +4,7 @@ import settings from "../../config/settings.js";
 import CopyButton from "./CopyButton";
 import { AlertIcon, CheckIcon, DocIcon, TagIcon, TitleIcon } from "./Icons";
 
-const { titleMaxChars, tagCount, tagMaxChars } = settings.etsy;
+const { titleMinChars, titleMaxChars, tagCount, tagMaxChars } = settings.etsy;
 
 function CardHeader({ icon: Icon, title, meta, children }) {
   return (
@@ -37,8 +37,8 @@ function HighlightedDescription({ text }) {
   );
 }
 
-function Meter({ value, max }) {
-  const ok = value <= max;
+function Meter({ value, max, min = 0 }) {
+  const ok = value <= max && value >= min;
   return (
     <div className="flex items-center gap-2">
       <div className="h-1.5 w-24 overflow-hidden rounded-full bg-lm-border sm:w-32">
@@ -110,14 +110,14 @@ export default function ResultCards({ result }) {
       <div className="space-y-5">
       {/* 1. Title */}
       <article className="lm-card lm-reveal rounded-3xl p-5 sm:p-7" style={{ animationDelay: "120ms" }}>
-        <CardHeader icon={TitleIcon} title="Title" meta="Built from your exact keywords">
+        <CardHeader icon={TitleIcon} title="Title" meta={`Built from your exact keywords · target ${titleMinChars}-${titleMaxChars} characters`}>
           <CopyButton text={result.title} label="Copy Title" />
         </CardHeader>
         <p className="select-all break-words rounded-2xl border border-lm-border bg-lm-soft p-4 text-base font-medium leading-relaxed text-lm-ink sm:text-[17px]">
           {result.title}
         </p>
         <div className="mt-3 flex justify-end">
-          <Meter value={titleLen} max={titleMaxChars} />
+          <Meter value={titleLen} max={titleMaxChars} min={titleMinChars} />
         </div>
       </article>
 

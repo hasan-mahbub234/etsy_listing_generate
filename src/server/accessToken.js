@@ -10,7 +10,7 @@ import { env } from "./env.js";
 function secret() {
   const own = env.accessSecret();
   if (own) return own;
-  const base = env.systemeKey() || env.openaiKey();
+  const base = env.systemeKey() || env.claudeKey();
   if (!base) throw new Error("No secret available to sign access passes");
   return crypto.createHash("sha256").update(`listmagic-access:${base}`).digest("hex");
 }

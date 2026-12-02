@@ -6,6 +6,10 @@ export const MESSAGES = {
   noKeywords: "Please add your researched keywords first.",
   tooLongKeywords: "Your keywords are too long. Please shorten the list and try again.",
   tooManyKeywords: (max) => `Please use ${max} keywords or fewer.`,
+  sentenceKeywords: (example) =>
+    `"${example}" looks like a sentence, not a researched keyword. Put one keyword per line in the keywords box, and product details in the Extra Information box.`,
+  tooFewKeywords: (min) =>
+    `Please add at least ${min} researched keywords. The title needs a main, secondary, long-tail, relevant and broad keyword.`,
   tooLongExtra: (max) => `The Extra Information box is limited to ${max} characters.`,
   photoRequired: "Please upload your main product photo.",
   badPhoto: "That photo could not be read. Please upload a JPG, PNG or WEBP image.",

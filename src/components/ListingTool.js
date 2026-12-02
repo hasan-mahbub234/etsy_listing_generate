@@ -2,16 +2,18 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import settings from "../../config/settings.js";
-import { parseKeywords } from "@/lib/keywords";
+import { findSentenceLike, parseKeywords } from "@/lib/keywords";
 import { handleCleanPaste, scrollToElement, startIframeAutoHeight } from "@/lib/browser";
 import { clearAccess, isPassValid, loadAccess, requestAccess, saveAccess } from "@/lib/access";
 import AccessGate from "./AccessGate";
 import Header from "./Header";
 import PhotoUpload from "./PhotoUpload";
 import ResultCards from "./ResultCards";
+import TrainingBanner from "./TrainingBanner";
 import { AlertIcon, CheckIcon, InfoIcon, LogoutIcon, SparkIcon } from "./Icons";
 
 const { keywordsMaxChars, extraInfoMaxChars, maxKeywords, photoRequired } = settings.inputs;
+const minKeywords = Math.max(1, settings.inputs.minKeywords || 1);
 const ACCESS_ON = settings.access.enabled;
 
 const KEYWORDS_PLACEHOLDER = `One keyword per line, with its monthly search volume:
@@ -128,10 +130,13 @@ export default function ListingTool() {
   const parsed = useMemo(() => parseKeywords(keywords), [keywords]);
   const keywordsTooLong = keywords.length > keywordsMaxChars;
   const tooManyKeywords = parsed.length > maxKeywords;
+  const tooFewKeywords = parsed.length > 0 && parsed.length < minKeywords;
+  const sentenceLike = useMemo(() => findSentenceLike(parsed), [parsed]);
   const extraTooLong = extraInfo.length > extraInfoMaxChars;
   const missingPhoto = photoRequired && !photo;
   const canGenerate =
-    parsed.length > 0 &&
+    parsed.length >= minKeywords &&
+    !sentenceLike.length &&
     !keywordsTooLong &&
     !tooManyKeywords &&
     !extraTooLong &&
@@ -302,16 +307,35 @@ export default function ListingTool() {
                       {parsed.length > 0 ? (
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold ${
-                            tooManyKeywords ? "bg-lm-danger/10 text-lm-danger" : "bg-lm-success/10 text-lm-success"
+                            tooManyKeywords || tooFewKeywords
+                              ? "bg-lm-danger/10 text-lm-danger"
+                              : "bg-lm-success/10 text-lm-success"
                           }`}
                         >
-                          <CheckIcon className="h-3.5 w-3.5" />
+                          {tooManyKeywords || tooFewKeywords ? (
+                            <AlertIcon className="h-3.5 w-3.5" />
+                          ) : (
+                            <CheckIcon className="h-3.5 w-3.5" />
+                          )}
                           {parsed.length} keyword{parsed.length === 1 ? "" : "s"} detected
                           {tooManyKeywords ? ` (maximum ${maxKeywords})` : ""}
+                          {tooFewKeywords ? ` (add ${minKeywords - parsed.length} more)` : ""}
                         </span>
                       ) : null}
-                      <span className="text-lm-faint">Add 10 or more keywords for the best tags.</span>
+                      <span className="text-lm-faint">
+                        {minKeywords > 1 ? `At least ${minKeywords} keywords. ` : ""}Add 10 or more for the best tags.
+                      </span>
                     </div>
+                    {sentenceLike.length > 0 && (
+                      <p role="alert" className="mt-2.5 flex items-start gap-2 rounded-xl bg-lm-danger/10 p-3 text-xs leading-relaxed text-lm-danger">
+                        <AlertIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        <span>
+                          <strong className="font-semibold">&ldquo;{sentenceLike[0].slice(0, 70)}{sentenceLike[0].length > 70 ? "..." : ""}&rdquo;</strong>{" "}
+                          looks like a sentence, not a researched keyword. Every keyword is used word for word in your title and
+                          tags, so put one keyword per line here, and product details in the Extra Information box.
+                        </span>
+                      </p>
+                    )}
                   </Step>
                   <div className="hidden lg:block">{disclosureToggle}</div>
                 </div>
@@ -393,6 +417,14 @@ export default function ListingTool() {
                     {!loading && parsed.length === 0 && (
                       <p className="mt-2.5 text-center text-xs text-lm-faint">Add your keywords to unlock the button.</p>
                     )}
+                    {!loading && sentenceLike.length > 0 && (
+                      <p className="mt-2.5 text-center text-xs text-lm-faint">Fix the keyword marked in red to unlock the button.</p>
+                    )}
+                    {!loading && tooFewKeywords && (
+                      <p className="mt-2.5 text-center text-xs text-lm-faint">
+                        Add at least {minKeywords} researched keywords to unlock the button.
+                      </p>
+                    )}
                     {!loading && missingPhoto && parsed.length > 0 && (
                       <p className="mt-2.5 text-center text-xs text-lm-faint">Upload your main product photo to continue.</p>
                     )}
@@ -430,6 +462,13 @@ export default function ListingTool() {
               {result && <ResultCards key={result.title + result.description.length} result={result} />}
             </div>
           </>
+        )}
+
+        {/* "Watch Training" card (settings.training) */}
+        {access.status !== "checking" && (
+          <div className="pt-2">
+            <TrainingBanner />
+          </div>
         )}
       </main>
     </>
